@@ -1,7 +1,7 @@
 import Brand from './Brand';
 import { Link } from 'react-router-dom';
 
-const GITHUB_URL = 'https://github.com/muhammaddtalha99-crypto/dotcart-ecommerce';
+const GITHUB_URL = 'https://github.com/muhammaddtalha99-crypto/dotcart-pern-ecommerce';
 const EMAIL = 'muhammaddtalha99@.com'; 
 
 const GithubIcon = () => (
