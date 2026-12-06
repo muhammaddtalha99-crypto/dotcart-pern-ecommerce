@@ -1,0 +1,378 @@
+
+/* ---------- TYPOGRAPHY: clear, high contrast ---------- */
+.hero-title {
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-size: clamp(2.6rem, 6.2vw, 5rem);
+}
+.section-title {
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+}
+.hero-sub {
+  font-size: 1.12rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.accent-text {
+  color: var(--accent);
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+[data-theme='light'] .accent-text {
+  background: linear-gradient(135deg, #a97c14, #7a5a0c);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.tag,
+.badge,
+.kbd {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.tag {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.price,
+.rating {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.hero-stats {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+
+/* ---------- NAVBAR ---------- */
+.nav {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+}
+.nav::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+  opacity: 0.55;
+}
+.nav.scrolled {
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.5);
+}
+.nav-links a {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background: none !important;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold-grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
+}
+.nav-links a.active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* brand / logo */
+.brand {
+  gap: 11px;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.logo-dots {
+  display: none;
+}
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--gold-grad);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px -6px var(--gold-500), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.4s var(--ease);
+}
+.brand:hover .logo-mark {
+  transform: rotate(-8deg) scale(1.06);
+}
+.brand-name em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* search pill */
+.search-pill {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.search-pill:hover {
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.btn-primary {
+  background: var(--gold-grad);
+  color: var(--accent-ink);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 22px -8px rgba(212, 169, 55, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-primary:hover {
+  box-shadow: 0 16px 32px -10px rgba(212, 169, 55, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  filter: saturate(1.08);
+}
+.btn-ghost {
+  border-color: var(--line);
+  color: var(--text);
+  background: var(--surface);
+}
+.btn-ghost:hover {
+  border-color: var(--gold-500);
+  color: var(--accent);
+}
+.btn-soft:hover {
+  color: var(--accent);
+}
+.icon-btn {
+  background: var(--surface);
+}
+.icon-btn:hover {
+  border-color: var(--gold-500);
+  color: var(--accent);
+}
+
+/* gold dots/counters: dark ink on gold, always readable */
+.cart-count,
+.count-dot,
+.avatar,
+.pg.active,
+.chip button:hover {
+  background: var(--gold-grad);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+.avatar {
+  box-shadow: 0 6px 16px -6px var(--gold-500);
+}
+
+/* ---------- FORMS ---------- */
+.input,
+.select select {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+  font-size: 0.97rem;
+}
+.input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+.input:focus,
+.select select:focus {
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ---------- BADGES ---------- */
+.badge {
+  font-size: 0.68rem;
+  background: var(--surface-2);
+  color: var(--text);
+}
+.badge-accent {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.badge-warn {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.rating svg {
+  color: var(--gold-500);
+  fill: var(--gold-500);
+}
+
+/* ---------- CARDS ---------- */
+.card {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.card-hover:hover {
+  border-color: var(--gold-500);
+}
+.pcard {
+  --c: var(--gold-500);
+}
+.pcard:hover {
+  border-color: var(--gold-500);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(212, 169, 55, 0.25);
+}
+.pcard::before {
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 169, 55, 0.18), transparent 65%);
+}
+.pcard-art {
+  background: radial-gradient(circle at 50% 38%, rgba(212, 169, 55, 0.2), transparent 70%), var(--surface-2);
+}
+.pcard-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.pcard-tag {
+  font-size: 0.88rem;
+}
+
+/* ---------- FILTERS / SHOP ---------- */
+.f-item.active,
+.f-item.active span {
+  color: var(--accent);
+}
+.f-item.active {
+  background: var(--accent-soft);
+}
+.chip {
+  background: var(--accent-soft);
+  border-color: rgba(212, 169, 55, 0.4);
+  color: var(--text);
+}
+.range-fill {
+  background: var(--gold-grad);
+}
+.switch input:checked + i {
+  background: var(--gold-500);
+}
+
+/* ---------- HERO DEVICE: gold "watch" card ---------- */
+.device {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid transparent;
+  background-image: linear-gradient(var(--surface), var(--surface)), var(--gold-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--shadow-lg), 0 0 60px -20px rgba(212, 169, 55, 0.5);
+}
+.lcd {
+  background: #0b0a07;
+  background-image: radial-gradient(circle at 50% 0%, rgba(212, 169, 55, 0.14), transparent 70%);
+  color: var(--gold-300);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: clamp(2.8rem, 8vw, 4.8rem);
+  text-shadow: 0 0 22px rgba(236, 200, 96, 0.55);
+  border: 1px solid rgba(212, 169, 55, 0.3);
+}
+
+/* ---------- SECTIONS / FOOTER ---------- */
+.footer {
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, var(--gold-500), transparent) 1;
+}
+.nf-code {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+/* ---------- MOBILE BAR ---------- */
+.bn-item.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---------- TOASTS ---------- */
+.toast {
+  --tc: var(--gold-500);
+  border-left: 3px solid var(--tc);
+}
+.toast-success {
+  --tc: var(--ok);
+}
+.toast-error {
+  --tc: var(--err);
+}
+.toast-msg {
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ---------- LOADERS ---------- */
+.loader i {
+  background: var(--gold-500);
+}
+.skeleton::after {
+  background: linear-gradient(100deg, transparent 20%, rgba(212, 169, 55, 0.18) 50%, transparent 80%);
+}
+
+/* ---------- TABLES (admin / orders), safe defaults ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+tbody tr:hover {
+  background: var(--accent-soft);
+}
+
+/* keep the Ctrl K hint small inside the search pill */
+.search-pill .kbd {
+  flex: none;
+}

@@ -1,0 +1,260 @@
+.pal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(8, 8, 10, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fadeIn 0.25s ease both;
+}
+
+.pal {
+  position: fixed;
+  z-index: 91;
+  top: 12vh;
+  left: 50%;
+  width: min(680px, calc(100% - 24px));
+  max-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--accent-soft);
+  transform: translateX(-50%);
+  animation: palIn 0.35s var(--ease) both;
+}
+/* glowing orange line on top */
+.pal::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+/* ---------- input ---------- */
+.pal-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.pal-input input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.pal-input input::placeholder {
+  color: var(--muted);
+}
+.pal-esc {
+  display: flex;
+  align-items: center;
+}
+.pal-cancel {
+  display: none;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ---------- understood chips ---------- */
+.pal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px 0;
+}
+.chip.static {
+  padding: 0 14px;
+}
+
+/* ---------- list ---------- */
+.pal-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 10px 10px;
+  transition: opacity 0.2s;
+}
+.pal-list.is-loading {
+  opacity: 0.65;
+}
+.pal-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 10px 6px;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.pal-title button {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-decoration: underline;
+}
+.pal-title button:hover {
+  color: var(--accent);
+}
+
+.pal-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 14px;
+  text-align: left;
+  transition: background-color 0.15s;
+  animation: fadeUp 0.35s var(--ease) both;
+}
+.pal-item.active {
+  background: var(--accent-soft);
+}
+.pal-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.pal-thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--muted);
+  background: var(--surface-2);
+  transition: color 0.2s, background-color 0.2s;
+}
+.pal-thumb .pixel-art {
+  width: 30px;
+  filter: none;
+}
+.pal-thumb.plain {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.pal-item.active .pal-thumb.plain {
+  color: var(--accent);
+  background: var(--surface);
+}
+.pal-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pal-main strong {
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pal-main small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.pal-price {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.pal-item mark {
+  padding: 0 2px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.pal-msg {
+  padding: 18px 12px 6px;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* ---------- footer hints ---------- */
+.pal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.pal-foot > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes palIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+@keyframes palInMobile {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- mobile: drops from the top so the keyboard never covers it ---------- */
+@media (max-width: 640px) {
+  .pal {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 88vh;
+    max-height: 88dvh;
+    border-radius: 0 0 26px 26px;
+    transform: none;
+    animation: palInMobile 0.4s var(--ease) both;
+  }
+  .pal-foot {
+    display: none;
+  }
+  .pal-esc .kbd {
+    display: none;
+  }
+  .pal-cancel {
+    display: inline;
+  }
+}

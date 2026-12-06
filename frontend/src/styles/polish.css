@@ -1,0 +1,186 @@
+/* ---------- touch + mobile ---------- */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+main:focus {
+  outline: none;
+}
+/* 16px inputs stop iOS from zooming the page on focus */
+.input,
+select.input,
+textarea.input,
+.pal-input input {
+  font-size: 16px;
+}
+@media (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+  }
+  .btn-sm {
+    min-height: 40px;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .stepper button {
+    width: 40px;
+    height: 40px;
+  }
+}
+/* hover effects should not "stick" after a tap */
+@media (hover: none) {
+  .btn-primary:hover,
+  .btn-ghost:hover,
+  .icon-btn:hover,
+  .avatar:hover,
+  .pg:hover,
+  .f-item:hover {
+    transform: none;
+  }
+}
+
+/* ---------- reduced motion (fixes infinite animations flickering) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-iteration-count: 1 !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .fly-dot {
+    display: none;
+  }
+}
+
+/* ---------- accessibility ---------- */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -64px;
+  z-index: 300;
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  transition: top 0.25s var(--ease);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- scroll tools ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 55;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #ffb199);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+  pointer-events: none;
+}
+.to-top {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 54;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(16px) scale(0.8);
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.4s var(--ease), border-color 0.2s, color 0.2s;
+}
+.to-top.show {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.to-top:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.to-top .rot {
+  display: grid;
+  transform: rotate(-90deg);
+}
+@media (max-width: 820px) {
+  .to-top {
+    left: auto;
+    right: 16px;
+    bottom: calc(var(--bottom-h) + 28px);
+  }
+}
+
+/* ---------- misc ---------- */
+.page-loader {
+  display: grid;
+  place-items: center;
+  min-height: 50vh;
+}
+.err-text {
+  color: var(--err);
+}
+.nf-cats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+/* ---- real product photos ---- */
+.prod-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.pcard-art:has(.prod-img) {
+  padding: 0;
+  overflow: hidden;
+}
+.pd-art:has(.prod-img) {
+  width: 78%;
+  aspect-ratio: 1 / 1;
+  animation: none;
+}
+.pd-art .prod-img {
+  border-radius: 20px;
+}
+.sum-thumb:has(.prod-img),
+.cell-thumb:has(.prod-img),
+.pal-thumb:has(.prod-img),
+.ci-thumb:has(.prod-img) {
+  overflow: hidden;
+}
+.panel-preview .prod-img {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 12px;
+}
+
+
+/* ---- stock in cart + admin ---- */
+.upload-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.upload-row .is-busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
